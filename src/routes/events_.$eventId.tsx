@@ -34,12 +34,12 @@ function EventDetails() {
     <main className="min-h-screen bg-slate-50/70 pt-32 pb-20">
       <div className="mx-auto max-w-6xl px-5 sm:px-8">
         <Link to="/events" className="mb-6 inline-flex items-center gap-2 text-sm font-semibold text-ieee"><ArrowLeft className="size-4" /> All events</Link>
-        <h1 className="mb-7 text-2xl leading-tight font-bold text-ieee-deep sm:text-4xl">{event.title}</h1>
+        <h1 className="mb-7 text-2xl leading-tight font-bold text-ieee-deep sm:text-4xl">{event.title.normalize("NFKC")}</h1>
         <div className="grid items-start gap-6 lg:grid-cols-[minmax(0,2fr)_minmax(260px,1fr)]">
           <article className="min-w-0 rounded-2xl border border-slate-200 bg-white p-5 shadow-sm sm:p-8">
             {event.imageUrl && <img src={event.imageUrl} alt={event.title} className="mx-auto max-h-[650px] max-w-full rounded-lg object-contain shadow-lg" />}
             <h2 className="mt-9 text-xl font-bold text-ieee-deep">Event Description</h2>
-            <p className="mt-5 whitespace-pre-line break-words text-base leading-relaxed text-body">{event.description}</p>
+            <p className="mt-5 whitespace-pre-line break-words text-base leading-relaxed text-body">{event.description.normalize("NFKC")}</p>
             <div className="mt-8">{registrationControl}</div>
           </article>
           <aside className="rounded-2xl border border-slate-200 bg-white p-6 shadow-sm lg:sticky lg:top-28">

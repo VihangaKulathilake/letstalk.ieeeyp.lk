@@ -242,14 +242,14 @@ function EventsPage() {
                           {dated ? (past ? "Past event" : "Upcoming") : "Event"}
                         </span>
                         <h2 className="mt-2.5 line-clamp-2 min-h-[3.25rem] break-words text-xl leading-snug font-bold text-heading">
-                          {event.title}
+                          {event.title.normalize("NFKC")}
                         </h2>
                         <p className="mt-2.5 flex items-start gap-2 text-sm text-ieee line-clamp-1">
                           <MapPin className="mt-0.5 size-4 shrink-0" />
-                          <span className="min-w-0 truncate">{event.tag}</span>
+                          <span className="min-w-0 truncate">{event.tag.normalize("NFKC")}</span>
                         </p>
                         <p className="mt-3 line-clamp-3 text-sm leading-relaxed text-body">
-                          {event.description}
+                          {event.description.normalize("NFKC")}
                         </p>
                         <div className="mt-auto flex shrink-0 flex-wrap items-center justify-between gap-3 pt-5">
                           <Link to="/events/$eventId" params={{ eventId: event.id || `${event.dateLabel}-${event.title}` }} aria-label={`Read more about ${event.title}`} className="inline-flex min-h-11 items-center gap-2 rounded-full bg-orange px-5 py-2.5 text-sm font-bold text-white transition-shadow hover:shadow-md focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-orange">Read more <ArrowUpRight className="size-4" aria-hidden="true" /></Link>

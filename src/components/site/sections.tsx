@@ -28,6 +28,7 @@ import {
   Users,
 } from "lucide-react";
 import { Reveal, RevealGroup, fadeUp } from "./motion-primitives";
+import { ComingSoonEvents } from "./coming-soon-events";
 import { submitContactMessage } from "@/lib/content-actions";
 import { getPublishedGalleryAlbums } from "@/lib/gallery-albums";
 import { defaultSiteContent, type SiteContent } from "@/lib/site-content";
@@ -213,7 +214,7 @@ export function Events({ events }: { events: SiteContent["events"] }) {
             events={upcomingEvents}
           />
         ) : (
-          <p className="mt-14 text-center text-body">No upcoming events announced yet.</p>
+          <ComingSoonEvents />
         )}
       </div>
     </section>
